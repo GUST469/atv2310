@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Parque Lagoa do Guapé</title>
+
+  <!-- Fonte -->
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600&display=swap" rel="stylesheet" />
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-storage-compat.js"></script>
+  <script src="firebase-config.js"></script>
+  <script defer src="admin.js"></script>
+
+  <style>
+    /* ---------- BASE ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Baloo 2', cursive;
+      background: linear-gradient(to bottom right, #f0f6f1, #d8f3dc);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      background: #2e7d32;
+      color: #fff;
+      text-align: center;
+      padding: 1.5rem 0;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    /* ---------- CONTAINER ---------- */
+    .admin-section {
+      background: #fff;
+      margin-top: 3rem;
+      padding: 2.5rem;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    .admin-section h2 {
+      color: #2e7d32;
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ---------- FORM ---------- */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 0.9rem;
+      border-radius: 12px;
+      border: 2px solid #c8e6c9;
+      font-family: 'Baloo 2', cursive;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.3s;
+      background: #f9fff9;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: #2e7d32;
+      box-shadow: 0 0 6px rgba(46, 125, 50, 0.3);
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    button {
+      background: #2e7d32;
+      color: #fff;
+      border: none;
+      padding: 0.9rem;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    button:hover {
+      background: #1b5e20;
+      transform: translateY(-2px);
+    }
+
+    /* ---------- ANIMAÇÃO ---------- */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(15px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ---------- RESPONSIVO ---------- */
+    @media (max-width: 600px) {
+      .admin-section {
+        padding: 2rem 1.5rem;
+        width: 90%;
+      }
+
+      header h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>Área do Administrador</h1>
+  </header>
+
+  <section class="admin-section">
+    <h2>🌳 Cadastrar Nova Árvore</h2>
+    <form id="formArvore">
+      <input type="text" id="nome" placeholder="Nome da Árvore" required />
+      <textarea id="descricao" placeholder="Descrição" required></textarea>
+      <input type="url" id="imagem" placeholder="URL da Imagem" required />
+      <input type="url" id="qrcode" placeholder="URL do QR Code" required />
+      <button type="submit">Cadastrar 🌱</button>
+    </form>
+  </section>
+</body>
+</html>
